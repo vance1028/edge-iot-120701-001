@@ -1,0 +1,110 @@
+{
+  "site": {
+    "ring": {
+      "slots": 8,
+      "blockBytes": 256,
+      "exportBytesPerSecond": 512
+    },
+    "wrap": 256,
+    "leadBlocks": 3,
+    "witnessAxis": [
+      "axial",
+      "radial"
+    ],
+    "review": {
+      "candidateBlocks": [
+        [
+          247,
+          248,
+          249,
+          250
+        ],
+        [
+          250,
+          251,
+          252,
+          253
+        ]
+      ],
+      "acceptsSubset": true,
+      "minimumLive": 4
+    },
+    "shiftWitness": {
+      "maxDelay": 19,
+      "axisCalibration": [
+        [
+          0,
+          1
+        ],
+        [
+          51,
+          2
+        ]
+      ]
+    }
+  },
+  "devices": [
+    {
+      "name": "ring",
+      "wire": "tcp",
+      "writable": true,
+      "width": 5,
+      "fields": "块号、轴向码、峰值毫克、剪顶标志、锁定标志",
+      "idle": [
+        247,
+        1,
+        11,
+        0,
+        0
+      ],
+      "offset": 65524,
+      "maxErrorSeconds": 1
+    },
+    {
+      "name": "edge",
+      "wire": "http",
+      "writable": true,
+      "width": 5,
+      "fields": "导出号、起始块、末块、轴向码、实收标志",
+      "idle": [
+        41,
+        247,
+        250,
+        1,
+        0
+      ],
+      "offset": 65531,
+      "maxErrorSeconds": 2
+    },
+    {
+      "name": "torque",
+      "wire": "tcp",
+      "writable": false,
+      "width": 4,
+      "fields": "扭矩千牛米千分值、转速、换挡号、信号质量",
+      "idle": [
+        22,
+        1120,
+        1,
+        1
+      ],
+      "offset": 2,
+      "maxErrorSeconds": 3
+    },
+    {
+      "name": "receiver",
+      "wire": "http",
+      "writable": true,
+      "width": 4,
+      "fields": "来件号、起始块、末块、实领标志",
+      "idle": [
+        17,
+        247,
+        253,
+        0
+      ],
+      "offset": 9,
+      "maxErrorSeconds": 1
+    }
+  ]
+}
