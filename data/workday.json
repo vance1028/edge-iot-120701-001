@@ -206,7 +206,8 @@
       "at": 25,
       "from": 42,
       "through": 67,
-      "minimumBlocks": 4
+      "desiredRawBlocks": 4,
+      "acceptsIndependentTrend": true
     },
     {
       "id": "next",
